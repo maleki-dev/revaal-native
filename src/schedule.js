@@ -13,6 +13,9 @@ export const persianDay = date => toJalaali(date).jd;
 export const defaultSchedule = () => ({ type: 'daily', days: [] });
 
 export function isScheduled(habit, date) {
+  const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+  if ((habit.startDate && key < habit.startDate) || (habit.endDate && key > habit.endDate)) return false;
+  if (habit.kind === 'task') return key === habit.startDate;
   const schedule = habit.schedule;
   if (!schedule || schedule.type === 'daily') return true;
   if (schedule.type === 'weekly') {

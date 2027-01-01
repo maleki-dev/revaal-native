@@ -12,6 +12,15 @@ test('legacy habits remain daily and weekly habits use selected weekdays', () =>
   assert.equal(isScheduled({ schedule: { type: 'weekly', days: [6] } }, friday), false);
 });
 
+test('start and end dates are inclusive and single tasks occur only on their date', () => {
+  const habit = { startDate: '2025-03-21', endDate: '2025-03-22' };
+  assert.equal(isScheduled(habit, new Date(2025, 2, 20)), false);
+  assert.equal(isScheduled(habit, new Date(2025, 2, 21)), true);
+  assert.equal(isScheduled(habit, new Date(2025, 2, 22)), true);
+  assert.equal(isScheduled(habit, new Date(2025, 2, 23)), false);
+  assert.equal(isScheduled({ kind: 'task', startDate: '2025-03-21' }, new Date(2025, 2, 22)), false);
+});
+
 test('monthly schedules follow the Persian calendar and skip missing dates', () => {
   const habit = { schedule: { type: 'monthly', days: [1, 31] } };
   assert.equal(isScheduled(habit, new Date(2025, 2, 21)), true);
