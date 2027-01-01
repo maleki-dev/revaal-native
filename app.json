@@ -1,3 +1,3 @@
-{"expo":{"name":"روال","slug":"ravaal","version":"1.0.0","orientation":"portrait","icon":"./assets/icon.png","userInterfaceStyle":"light",
+{"expo":{"name":"روال","slug":"ravaal","version":"1.0.0","orientation":"portrait","icon":"./assets/icon.png","userInterfaceStyle":"automatic",
 "android":{"package":"ir.ravaal.app","adaptiveIcon":{"foregroundImage":"./assets/adaptive.png","backgroundColor":"#ffffff"}},
 "plugins":[["expo-localization",{"supportsRTL":true,"forcesRTL":true}],"expo-font",["expo-splash-screen",{"image":"./assets/logo.png","imageWidth":220,"backgroundColor":"#ffffff"}]]}}
