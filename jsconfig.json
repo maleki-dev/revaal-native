@@ -1,0 +1,11 @@
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/atoms": ["src/components/atoms/index.js"],
+      "@/molecules": ["src/components/molecules/index.js"],
+      "@/organisms": ["src/components/organisms/index.js"],
+      "@/*": ["src/*"]
+    }
+  }
+}
